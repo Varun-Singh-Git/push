@@ -4,6 +4,7 @@ All solved problems organized by pattern/category.
 
 
 ## Uncategorized
+- [Design Circular Queue](./LeetCode/Medium/Design%20Circular%20Queue) - *Medium*
 - [Number of Recent Calls](./LeetCode/Easy/Number%20of%20Recent%20Calls) - *Easy*
 - [Reorder List](./LeetCode/Medium/Reorder%20List) - *Medium*
 - [Partition List](./LeetCode/Medium/Partition%20List) - *Medium*
