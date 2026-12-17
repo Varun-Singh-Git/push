@@ -4,6 +4,7 @@ All solved problems organized by pattern/category.
 
 
 ## Uncategorized
+- [Daily Temperatures](./LeetCode/Medium/Daily%20Temperatures) - *Medium*
 - [Next Greater Element I](./LeetCode/Easy/Next%20Greater%20Element%20I) - *Easy*
 - [Design Circular Queue](./LeetCode/Medium/Design%20Circular%20Queue) - *Medium*
 - [Number of Recent Calls](./LeetCode/Easy/Number%20of%20Recent%20Calls) - *Easy*
