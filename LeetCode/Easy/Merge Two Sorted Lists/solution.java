@@ -8,32 +8,32 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
-import java.util.*;
-
 class Solution {
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        ArrayList<Integer> arr = new ArrayList<>();
-
-        while (list1 != null) {
-            arr.add(list1.val);
-            list1 = list1.next;
-        }
-
-        while (list2 != null) {
-            arr.add(list2.val);
-            list2 = list2.next;
-        }
-
-        Collections.sort(arr);
-
+        // Create a dummy node to act as the placeholder for the new list's head
         ListNode dummy = new ListNode(-1);
         ListNode current = dummy;
 
-        for (int x : arr) {
-            current.next = new ListNode(x);
+        // Traverse both lists and attach the smaller node to 'current'
+        while (list1 != null && list2 != null) {
+            if (list1.val <= list2.val) {
+                current.next = list1;
+                list1 = list1.next;
+            } else {
+                current.next = list2;
+                list2 = list2.next;
+            }
             current = current.next;
         }
 
+        // Attach the remaining nodes from whichever list is not empty
+        if (list1 != null) {
+            current.next = list1;
+        } else {
+            current.next = list2;
+        }
+
+        // Return the head of the merged list (skipping the dummy node)
         return dummy.next;
     }
 }
