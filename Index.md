@@ -4,6 +4,7 @@ All solved problems organized by pattern/category.
 
 
 ## Uncategorized
+- [Minimum Lights to Illuminate a Road](./LeetCode/Medium/Minimum%20Lights%20to%20Illuminate%20a%20Road) - *Medium*
 - [Game of Life](./LeetCode/Medium/Game%20of%20Life) - *Medium*
 - [Minimum Window Substring](./LeetCode/Hard/Minimum%20Window%20Substring) - *Hard*
 - [Min Stack](./LeetCode/Medium/Min%20Stack) - *Medium*
