@@ -1,39 +1,47 @@
 class Solution {
     public int minLights(int[] lights) {
         int n = lights.length;
-        int[] diff = new int[n + 1];
 
-        // 1. Record coverage intervals of existing working bulbs
+        // Pass 1 (Left-to-Right): Mark positions illuminated from the left
+        int rightReach = -1;
         for (int i = 0; i < n; i++) {
             if (lights[i] > 0) {
-                int left = Math.max(0, i - lights[i]);
-                int right = Math.min(n - 1, i + lights[i]);
-                diff[left]++;
-                diff[right + 1]--;
+                int reach = i + lights[i];
+                if (reach > rightReach) {
+                    rightReach = reach;
+                }
+            }
+            if (rightReach >= i && lights[i] == 0) {
+                lights[i] = -1; // Mark as covered without overwriting original bulb values (> 0)
             }
         }
 
-        // 2. Sweep left-to-right and greedily cover dark positions
-        int addedBulbs = 0;
-        int lit = 0;
-        int i = 0;
+        // Pass 2 (Right-to-Left): Mark positions illuminated from the right
+        int leftReach = n;
+        for (int i = n - 1; i >= 0; i--) {
+            if (lights[i] > 0) {
+                int reach = i - lights[i];
+                if (reach < leftReach) {
+                    leftReach = reach;
+                }
+            }
+            if (leftReach <= i && lights[i] == 0) {
+                lights[i] = -1;
+            }
+        }
 
+        // Pass 3 (Greedy Sweep): Place a bulb at (i + 1) whenever position i is still 0
+        int added = 0;
+        int i = 0;
         while (i < n) {
-            lit += diff[i];
-            if (lit > 0) {
+            if (lights[i] != 0) {
                 i++;
             } else {
-                // Position i is dark; place a bulb at i + 1 to cover i, i+1, i+2
-                addedBulbs++;
-                
-                // Advance prefix sum for the two skipped positions (i+1 and i+2)
-                if (i + 1 < n) lit += diff[i + 1];
-                if (i + 2 < n) lit += diff[i + 2];
-                
+                added++;
                 i += 3;
             }
         }
 
-        return addedBulbs;
+        return added;
     }
 }
