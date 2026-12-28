@@ -13,24 +13,23 @@ class Solution {
             }
         }
 
+        // 2. Sweep left-to-right and greedily cover dark positions
         int addedBulbs = 0;
-        int activeLights = 0;
+        int lit = 0;
         int i = 0;
 
-        // 2. Greedily cover unlit positions
         while (i < n) {
-            activeLights += diff[i];
-
-            if (activeLights > 0) {
-                // Position i is already illuminated
+            lit += diff[i];
+            if (lit > 0) {
                 i++;
             } else {
-                // Position i is dark: place a bulb at (i + 1) to cover [i, i + 1, i + 2]
+                // Position i is dark; place a bulb at i + 1 to cover i, i+1, i+2
                 addedBulbs++;
-
-                // Advance by 3 positions while keeping the running difference sum accurate
-                if (i + 1 < n) activeLights += diff[i + 1];
-                if (i + 2 < n) activeLights += diff[i + 2];
+                
+                // Advance prefix sum for the two skipped positions (i+1 and i+2)
+                if (i + 1 < n) lit += diff[i + 1];
+                if (i + 2 < n) lit += diff[i + 2];
+                
                 i += 3;
             }
         }
