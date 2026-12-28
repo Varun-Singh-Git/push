@@ -1,47 +1,43 @@
 class Solution {
     public int minLights(int[] lights) {
         int n = lights.length;
+        // Difference array to efficiently mark illuminated intervals in O(1) per bulb
+        int[] diff = new int[n + 1];
 
-        // Pass 1 (Left-to-Right): Mark positions illuminated from the left
-        int rightReach = -1;
         for (int i = 0; i < n; i++) {
             if (lights[i] > 0) {
-                int reach = i + lights[i];
-                if (reach > rightReach) {
-                    rightReach = reach;
-                }
-            }
-            if (rightReach >= i && lights[i] == 0) {
-                lights[i] = -1; // Mark as covered without overwriting original bulb values (> 0)
+                int left = Math.max(0, i - lights[i]);
+                int right = Math.min(n - 1, i + lights[i]);
+                diff[left]++;
+                diff[right + 1]--;
             }
         }
 
-        // Pass 2 (Right-to-Left): Mark positions illuminated from the right
-        int leftReach = n;
-        for (int i = n - 1; i >= 0; i--) {
-            if (lights[i] > 0) {
-                int reach = i - lights[i];
-                if (reach < leftReach) {
-                    leftReach = reach;
-                }
-            }
-            if (leftReach <= i && lights[i] == 0) {
-                lights[i] = -1;
-            }
-        }
-
-        // Pass 3 (Greedy Sweep): Place a bulb at (i + 1) whenever position i is still 0
-        int added = 0;
+        int activeBulbs = 0;
+        int additionalBulbs = 0;
         int i = 0;
+
         while (i < n) {
-            if (lights[i] != 0) {
-                i++;
-            } else {
-                added++;
+            activeBulbs += diff[i];
+
+            if (activeBulbs == 0) {
+                // Position i is dark. Place a new bulb at i + 1 so it covers [i, i + 1, i + 2].
+                // We can jump straight to i + 3 while updating activeBulbs for the skipped indices.
+                additionalBulbs++;
+
+                // Maintain the running prefix sum of diff for i + 1 and i + 2
+                if (i + 1 < n) {
+                    activeBulbs += diff[i + 1];
+                }
+                if (i + 2 < n) {
+                    activeBulbs += diff[i + 2];
+                }
                 i += 3;
+            } else {
+                i++;
             }
         }
 
-        return added;
+        return additionalBulbs;
     }
 }
