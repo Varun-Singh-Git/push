@@ -7,8 +7,8 @@
 | **Language** | java |
 | **Solved On** | December 28, 2026 |
 | **Link** | [View Problem](https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/) |
-| **Runtime** | 7 ms |
-| **Memory** | 193.1 MB |
+| **Runtime** | 9 ms |
+| **Memory** | 204.9 MB |
 
 ## Problem Description
 
